@@ -1,5 +1,5 @@
 {
-  "name": "@ianflanagan1/result-object",
+  "name": "@ianflanagan1/ts-result-object",
   "description": "Trying out a Result object under the strictest TypeScript checks",
   "private": true,
   "type": "module",

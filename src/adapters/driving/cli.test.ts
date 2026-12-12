@@ -35,7 +35,7 @@ describe('cli', () => {
     assertEqual(run(['price', '3']), {
       status: 2,
       stdout: '',
-      stderr: 'Usage: result-object quantity|product-code <text>\n',
+      stderr: 'Usage: ts-result-object quantity|product-code <text>\n',
     });
   });
 });

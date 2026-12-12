@@ -17,7 +17,7 @@ export function runCli(args: ReadonlyArray<string>): void {
       reportProductCode(text);
       return;
     default:
-      process.stderr.write('Usage: result-object quantity|product-code <text>\n');
+      process.stderr.write('Usage: ts-result-object quantity|product-code <text>\n');
       process.exitCode = 2;
   }
 }

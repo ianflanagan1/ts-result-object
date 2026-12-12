@@ -1,4 +1,4 @@
-# result-object
+# ts-result-object
 
 Trying out a Result object under the strictest TypeScript checks
 
@@ -18,7 +18,7 @@ The project came from `ts-ianf-strict-template`; `copier update --trust` brings 
 
 ## Decisions made
 
-- The port of `~/projects/php/result-object`, not of `result-object-original`. A function that can fail returns `Result<T, E>` from `core/Result.ts`, the template's union of `{ ok: true, value }` and `{ ok: false, error }`, with no methods: no `value()` or `error()` that throws when called on the wrong variant, and no `map`. A caller narrows with `if (!result.ok)`, which keeps both type arguments, so the PHP project's `Results::isSuccess` has no counterpart, and then switches on the error's `kind`. Dropping a returned Result is reported by the baseline's `no-unused-result`, in place of PHP's `#[\NoDiscard]`.
+- The port of `~/projects/php/php-result-object`, not of `result-object-original`. A function that can fail returns `Result<T, E>` from `core/Result.ts`, the template's union of `{ ok: true, value }` and `{ ok: false, error }`, with no methods: no `value()` or `error()` that throws when called on the wrong variant, and no `map`. A caller narrows with `if (!result.ok)`, which keeps both type arguments, so the PHP project's `Results::isSuccess` has no counterpart, and then switches on the error's `kind`. Dropping a returned Result is reported by the baseline's `no-unused-result`, in place of PHP's `#[\NoDiscard]`.
 - Each value's failures are a sealed union declared in its own module (`QuantityError` in `core/Quantity.ts`), each variant a core class with a literal `kind`, since they carry different data. Words for a failure come from decision functions (`describeQuantityError`) that switch on `kind` with no `default`, so a new variant fails `switch-exhaustiveness-check` there.
 - `Quantity.units` is a `bigint`, so a quantity keeps every digit; a `number` would round one above 2^53 without a failure to say so.
 - Tests compare values with `assertEqual` from `@ianflanagan1/ts-ianf-strict-shared-code`, never with `toEqual`, `toStrictEqual` or `toBe` on objects. ts-ianf-strict-shared-code isn't published, so it is installed from `local/ts-shared-code-2026-11-14.tgz`, packed from its working tree.

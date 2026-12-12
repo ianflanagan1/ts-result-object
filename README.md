@@ -1,4 +1,4 @@
-# result-object
+# ts-result-object
 
 Trying out a Result object under the strictest TypeScript checks
 

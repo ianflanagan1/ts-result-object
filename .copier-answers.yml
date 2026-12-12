@@ -6,4 +6,4 @@ description: Trying out a Result object under the strictest TypeScript checks
 integration: direct
 node_version: 24.21.0
 pnpm_version: 12.9.0
-project_name: result-object
+project_name: ts-result-object
