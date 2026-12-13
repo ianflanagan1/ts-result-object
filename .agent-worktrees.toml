@@ -1,0 +1,18 @@
+# The agent worktree pool's settings for this repository:
+# see ~/projects/agent-worktrees/README.md.
+
+# The task that must pass before task agent:land fast-forwards main: the
+# same one the pre-commit hook runs, here on the rebased tree. Land commits
+# what its fixers change after the rebase.
+land_verify = "pre-commit"
+
+# Each watched lockfile's setup command, run in a slot when the lockfile
+# differs from the one the slot last ran it for. A new slot gets a
+# copy-on-write clone of the main checkout's node_modules first.
+[[lockfiles]]
+path = "devbox.lock"
+run = "devbox install"
+
+[[lockfiles]]
+path = "pnpm-lock.yaml"
+run = "devbox run -- pnpm install --frozen-lockfile"

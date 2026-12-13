@@ -11,14 +11,14 @@
     "start": "node src/main.ts"
   },
   "devDependencies": {
-    "@ianflanagan1/ts-ianf-strict-baseline": "file:./local/ts-baseline-worktree-2026-11-12.tgz",
-    "@ianflanagan1/ts-ianf-strict-shared-code": "file:./local/ts-shared-code-2026-11-14.tgz",
-    "@types/node": "^24.19.2",
-    "dependency-cruiser": "^18.7.0",
-    "eslint": "^10.13.0",
-    "knip": "^6.42.1",
-    "prettier": "^3.9.10",
-    "typescript": "~6.0.3",
-    "vitest": "^5.0.5"
+    "@ianflanagan1/ts-ianf-strict-shared-code": "link:/Users/ian/projects/typescript/ts-ianf-strict-shared-code",
+    "@ianflanagan1/ts-preset-ianf-strict-2": "link:/Users/ian/projects/typescript/presets/ianf-strict-2",
+    "@types/node": "24.19.5",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "knip": "6.55.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }
