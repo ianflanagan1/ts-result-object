@@ -41,3 +41,7 @@ The preset and ts-ianf-strict-shared-code aren't on npm yet, so `package.json` n
 Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/agent-worktrees/README.md`), configured by `.agent-worktrees.toml`. A slot is at `~/agent-worktrees/typescript/ts-result-object/slot-NN`, so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every slot uses their main checkouts.
 
 @~/projects/agent-worktrees/AGENT.md
+
+## Linked packages being phased out
+
+`@ianflanagan1/ts-ianf-strict-shared-code` is linked from `~/projects/typescript/ts-ianf-strict-shared-code`, shared code for projects on ts-ianf-strict-baseline, which the preset replaces. That repository was never committed, and goes once its ideas are taken: before then, replace this project's use of it, such as `assertEqual`, with code of its own or a package on the preset, and drop the link.
