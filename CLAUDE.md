@@ -42,6 +42,8 @@ Parallel agent sessions each work in a slot of the agent worktree pool (`task ag
 
 @~/projects/agent-worktrees/AGENT.md
 
-## Linked packages being phased out
+## Depends on repositories being phased out
 
 `@ianflanagan1/ts-ianf-strict-shared-code` is linked from `~/projects/typescript/ts-ianf-strict-shared-code`, shared code for projects on ts-ianf-strict-baseline, which the preset replaces. That repository was never committed, and goes once its ideas are taken: before then, replace this project's use of it, such as `assertEqual`, with code of its own or a package on the preset, and drop the link.
+
+The project was made from ts-ianf-strict-template (`.copier-answers.yml`), which is being phased out too: `copier update` stops working once it goes.
