@@ -1,5 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.18.4/.schema/devbox.schema.json",
-  "include": ["path:$HOME/projects/typescript/presets/ianf-strict-2/plugin.json"],
+  "include": ["path:$HOME/projects/typescript/presets/ts-preset-ianf-strict-2/plugin.json"],
   "packages": []
 }

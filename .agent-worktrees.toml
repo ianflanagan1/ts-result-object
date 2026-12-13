@@ -9,7 +9,7 @@ land_verify = "pre-commit"
 # Commands run in the slot on every acquire, after copying.
 prepare = [
   # pnpm-lock.yaml records each link: dependency by a path relative to the
-  # checkout, such as ../presets/ianf-strict-2, which from a slot names a
+  # checkout, such as ../presets/ts-preset-ianf-strict-2, which from a slot names a
   # directory beside the slots. Each such neighbour of the main checkout gets
   # a symlink of the same name beside the slots, so the path reaches the same
   # checkout from both; a path that climbs further can't, and fails.

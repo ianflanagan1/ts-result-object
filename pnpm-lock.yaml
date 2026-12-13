@@ -170,8 +170,8 @@ importers:
         specifier: link:/Users/ian/projects/typescript/ts-ianf-strict-shared-code
         version: link:../ts-ianf-strict-shared-code
       '@ianflanagan1/ts-preset-ianf-strict-2':
-        specifier: link:/Users/ian/projects/typescript/presets/ianf-strict-2
-        version: link:../presets/ianf-strict-2
+        specifier: link:/Users/ian/projects/typescript/presets/ts-preset-ianf-strict-2
+        version: link:../presets/ts-preset-ianf-strict-2
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5

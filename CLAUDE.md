@@ -21,7 +21,7 @@ Run each as `devbox run -- task <name>`:
 
 ## Tools
 
-The tools, tasks and settings come from ts-preset-ianf-strict-2 (`~/projects/typescript/presets/ianf-strict-2`): `devbox.json` includes its `plugin.json`, each task in `Taskfile.yml` runs the preset's task of the same name from its `Taskfile.project.yml`, and `tsconfig.json`, `eslint.config.js` and `.prettierrc.json` are the preset's stubs, which `lint` holds them to. Each tool in `devDependencies` is at the exact version the preset names. Change a check, a setting or a tool's version there, not here.
+The tools, tasks and settings come from ts-preset-ianf-strict-2 (`~/projects/typescript/presets/ts-preset-ianf-strict-2`): `devbox.json` includes its `plugin.json`, each task in `Taskfile.yml` runs the preset's task of the same name from its `Taskfile.project.yml`, and `tsconfig.json`, `eslint.config.js` and `.prettierrc.json` are the preset's stubs, which `lint` holds them to. Each tool in `devDependencies` is at the exact version the preset names. Change a check, a setting or a tool's version there, not here.
 
 The preset and ts-ianf-strict-shared-code aren't on npm yet, so `package.json` names each by absolute path with `link:`, and a change to either takes effect here at once. Once each is published, set its dependency to a version range and reinstall.
 

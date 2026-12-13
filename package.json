@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@ianflanagan1/ts-ianf-strict-shared-code": "link:/Users/ian/projects/typescript/ts-ianf-strict-shared-code",
-    "@ianflanagan1/ts-preset-ianf-strict-2": "link:/Users/ian/projects/typescript/presets/ianf-strict-2",
+    "@ianflanagan1/ts-preset-ianf-strict-2": "link:/Users/ian/projects/typescript/presets/ts-preset-ianf-strict-2",
     "@types/node": "24.19.5",
     "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
