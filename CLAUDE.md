@@ -38,7 +38,7 @@ The preset and ts-ianf-strict-shared-code aren't on npm yet, so `package.json` n
 - `Quantity.units` is a `bigint`, so a quantity keeps every digit; a `number` would round one above 2^53 without a failure to say so.
 - Tests compare values with `assertEqual` from `@ianflanagan1/ts-ianf-strict-shared-code`, never with `toEqual`, `toStrictEqual` or `toBe` on objects.
 
-Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by `.agent-worktrees.toml`. A slot is at `~/agent-worktrees/typescript/ts-result-object/slot-NN`, so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every slot uses their main checkouts.
+Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by `.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/typescript/ts-result-object/slot-NN`, so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every slot uses their main checkouts.
 
 @~/projects/go/agent-worktrees/AGENT.md
 
