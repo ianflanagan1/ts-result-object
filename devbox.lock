@@ -87,8 +87,8 @@
       }
     },
     "pnpm@12.9.0": {
-      "last_modified": "2026-11-12T14:50:34Z",
-      "resolved": "github:NixOS/nixpkgs/2074cc672349f14240fb7ea90d509e0b643e9dd4#pnpm",
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#pnpm",
       "source": "devbox-search",
       "version": "12.9.0",
       "systems": {
@@ -96,31 +96,31 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/ab1hvlamlr8g95287c6bg85gh0bhysa2-pnpm-12.9.0",
+              "path": "/nix/store/q28p4nkrasdxibzz9ws13giwankzfc5n-pnpm-12.9.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/ab1hvlamlr8g95287c6bg85gh0bhysa2-pnpm-12.9.0"
+          "store_path": "/nix/store/q28p4nkrasdxibzz9ws13giwankzfc5n-pnpm-12.9.0"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/c4qayzmkfb692h6y7qxzfwnlg76a5p4d-pnpm-12.9.0",
+              "path": "/nix/store/bc34481za2vngvd65nzv1apajbvcsqz6-pnpm-12.9.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/c4qayzmkfb692h6y7qxzfwnlg76a5p4d-pnpm-12.9.0"
+          "store_path": "/nix/store/bc34481za2vngvd65nzv1apajbvcsqz6-pnpm-12.9.0"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/1j41hl0nswr4bddcf2xmpapn80crycsf-pnpm-12.9.0",
+              "path": "/nix/store/rfzvf2i2l398f8k9gfvghqzg1mivw86w-pnpm-12.9.0",
               "default": true
             }
           ],
-          "store_path": "/nix/store/1j41hl0nswr4bddcf2xmpapn80crycsf-pnpm-12.9.0"
+          "store_path": "/nix/store/rfzvf2i2l398f8k9gfvghqzg1mivw86w-pnpm-12.9.0"
         }
       }
     }
