@@ -8,16 +8,16 @@ Every linter, analyzer and unit test runs from the git pre-commit hook, `.githoo
 
 Run each as `devbox run -- task <name>`:
 
-| Task                      | Runs                                                                                                                                                     |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fix`                     | Every fixer, fixes applied: `pnpm install`, ESLint's fixes, Prettier. Fails only when a tool errors, never on a finding it can't fix                     |
-| `fix:check`               | The lockfile check and `prettier --check`; fails if a fixer would change a file                                                                          |
-| `lint`                    | The project's own rules: the pinned Node, pnpm and tools, no comment that turns a check off, the preset's settings only, and `coupled`                   |
-| `analyze`                 | tsc, ESLint, dependency-cruiser, knip and `pnpm audit`                                                                                                   |
-| `test:unit`               | vitest, every test but those in `*.integration.test.ts`                                                                                                  |
-| `test:all` (alias `test`) | vitest, every test, the integration tests too                                                                                                            |
-| `pre-commit`              | Refuses unless everything is staged, then `fix`, `lint`, `analyze`, `test:unit`, in that order, then `git add -A`; the hook and `task agent:land` run it |
-| `check`                   | `fix:check`, `lint`, `analyze`, `test:all`; for CI, and changes nothing                                                                                  |
+| Task                      | Runs                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fix`                     | Every fixer, fixes applied: `pnpm install`, ESLint's fixes, Prettier. Fails only when a tool errors, never on a finding it can't fix                    |
+| `fix:check`               | The lockfile check and `prettier --check`; fails if a fixer would change a file                                                                         |
+| `lint`                    | The project's own rules: the pinned Node, pnpm and tools, no comment that turns a check off, the preset's settings only, and `coupled`                  |
+| `analyze`                 | tsc, ESLint, dependency-cruiser, knip and `pnpm audit`                                                                                                  |
+| `test:unit`               | vitest, every test but those in `*.integration.test.ts`                                                                                                 |
+| `test:all` (alias `test`) | vitest, every test, the integration tests too                                                                                                           |
+| `pre-commit`              | Refuses unless everything is staged, then `fix`, `lint`, `analyze`, `test:unit`, in that order, then `git add -A`; the hook and `task pool:land` run it |
+| `check`                   | `fix:check`, `lint`, `analyze`, `test:all`; for CI, and changes nothing                                                                                 |
 
 ## Tools
 
@@ -38,9 +38,9 @@ The preset and ts-ianf-strict-shared-code aren't on npm yet, so `package.json` n
 - `Quantity.units` is a `bigint`, so a quantity keeps every digit; a `number` would round one above 2^53 without a failure to say so.
 - Tests compare values with `assertEqual` from `@ianflanagan1/ts-ianf-strict-shared-code`, never with `toEqual`, `toStrictEqual` or `toBe` on objects.
 
-Parallel agent sessions each work in a slot of the agent worktree pool (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by `.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/typescript/ts-result-object/slot-NN`, so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every slot uses their main checkouts.
+Parallel agent sessions each work in a slot of the worktree pool (`task pool:start`; see `~/projects/go/pool-worktrees/README.md`), configured by `.config/pool-worktrees.toml`. A slot is at `~/pool-worktrees/typescript/ts-result-object/slot-NN`, so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every slot uses their main checkouts.
 
-@~/projects/go/agent-worktrees/AGENT.md
+@~/projects/go/pool-worktrees/AGENT.md
 
 ## Depends on repositories being phased out
 
