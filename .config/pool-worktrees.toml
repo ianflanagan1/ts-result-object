@@ -17,8 +17,8 @@ prepare = [
   '''sed -n 's/^ *version: link:\.\.\/\([^/]*\).*/\1/p' pnpm-lock.yaml | sort -u | while IFS= read -r name; do if [ "$name" = .. ]; then echo "pnpm-lock.yaml links a package more than one directory up, which a pool worktree can't reach" >&2; exit 1; fi; ln -sfn "$POOL_MAIN_CHECKOUT/../$name" "$POOL_WORKTREE_PATH/../$name"; done''',
 ]
 
-# Each watched lockfile's setup command, run on acquire when the lockfile
-# differs from the one it last ran for. A new pool worktree gets a
+# Each watched lockfile's setup command, run on every acquire, and by a land
+# that changes the lockfile. A new pool worktree gets a
 # copy-on-write clone of the main checkout's node_modules first.
 [[lockfiles]]
 path = "devbox.lock"
