@@ -17,7 +17,7 @@ tasks:
     desc: Use the committed git hooks, install dependencies from the lockfile, and let direnv load the devbox environment
     cmds:
       # The pre-commit hook runs task pre-commit. Git reads a relative hooks path from the
-      # top of the working tree, so each pool slot runs its own copy of .githooks.
+      # top of the working tree, so each pool worktree runs its own copy of .githooks.
       - git config core.hooksPath .githooks
       - pnpm install --frozen-lockfile
       - task -t {{.PRESET_TASKS}} setup
