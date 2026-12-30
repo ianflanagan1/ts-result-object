@@ -38,7 +38,7 @@ The preset and ts-ianf-strict-shared-code aren't on npm yet, so `package.json` n
 - `Quantity.units` is a `bigint`, so a quantity keeps every digit; a `number` would round one above 2^53 without a failure to say so.
 - Tests compare values with `assertEqual` from `@ianflanagan1/ts-ianf-strict-shared-code`, never with `toEqual`, `toStrictEqual` or `toBe` on objects.
 
-Parallel agent sessions each work in a pool worktree (see `~/projects/go/pool-worktrees/README.md`), so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every pool worktree uses their main checkouts.
+Parallel agent sessions each work in a pool worktree (see `~/projects/go/pool-worktrees/README.md`), so a path to anything outside the repository must not be relative: `devbox.json` includes the preset through `$HOME`, and `package.json` links the preset and ts-ianf-strict-shared-code by absolute path, so every pool worktree uses their main worktrees.
 
 @~/projects/go/pool-worktrees/AGENT.md
 

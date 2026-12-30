@@ -9,17 +9,17 @@ land_verify = "pre-commit"
 # Commands run on every acquire, after copying.
 prepare = [
   # pnpm-lock.yaml records each link: dependency by a path relative to the
-  # checkout, such as ../presets/ts-preset-ianf-strict-2, which from a pool
+  # worktree, such as ../presets/ts-preset-ianf-strict-2, which from a pool
   # worktree names a directory beside the pool worktrees. Each such neighbour of
-  # the main checkout gets a symlink of the same name beside the pool worktrees, so
-  # the path reaches the same checkout from both; a path that climbs further can't,
+  # the main worktree gets a symlink of the same name beside the pool worktrees, so
+  # the path reaches the same worktree from both; a path that climbs further can't,
   # and fails.
-  '''sed -n 's/^ *version: link:\.\.\/\([^/]*\).*/\1/p' pnpm-lock.yaml | sort -u | while IFS= read -r name; do if [ "$name" = .. ]; then echo "pnpm-lock.yaml links a package more than one directory up, which a pool worktree can't reach" >&2; exit 1; fi; ln -sfn "$POOL_MAIN_CHECKOUT/../$name" "$POOL_WORKTREE_PATH/../$name"; done''',
+  '''sed -n 's/^ *version: link:\.\.\/\([^/]*\).*/\1/p' pnpm-lock.yaml | sort -u | while IFS= read -r name; do if [ "$name" = .. ]; then echo "pnpm-lock.yaml links a package more than one directory up, which a pool worktree can't reach" >&2; exit 1; fi; ln -sfn "$POOL_MAIN_WORKTREE/../$name" "$POOL_WORKTREE_PATH/../$name"; done''',
 ]
 
 # Each watched lockfile's setup command, run on every acquire, and by a land
 # that changes the lockfile. A new pool worktree gets a
-# copy-on-write clone of the main checkout's node_modules first.
+# copy-on-write clone of the main worktree's node_modules first.
 [[lockfiles]]
 path = "devbox.lock"
 run = "devbox install"
