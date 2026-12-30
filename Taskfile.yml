@@ -25,10 +25,31 @@ tasks:
     cmds:
       - task: setup:once-per-main-or-stack-worktree
 
+  setup:pool-worktree:
+    desc: Set up a pool worktree; task pool:acquire runs it, and task pool:land when a watched lockfile changed
+    preconditions:
+      - sh: test -n "$POOL_MAIN_WORKTREE"
+        msg: 'the pool runs this, and says where the main worktree is'
+    cmds:
+      # pnpm-lock.yaml records each link: dependency by a path relative to the
+      # worktree, such as ../presets/ts-preset-ianf-strict-2, which from a pool
+      # worktree names a directory beside the pool worktrees. Each such neighbour of
+      # the main worktree gets a symlink of the same name beside the pool worktrees, so
+      # the path reaches the same worktree from both; a path that climbs further can't,
+      # and fails.
+      - |
+        sed -n 's/^ *version: link:\.\.\/\([^/]*\).*/\1/p' pnpm-lock.yaml | sort -u | while IFS= read -r name; do if [ "$name" = .. ]; then echo "pnpm-lock.yaml links a package more than one directory up, which a pool worktree can't reach" >&2; exit 1; fi; ln -sfn "$POOL_MAIN_WORKTREE/../$name" "$POOL_WORKTREE_PATH/../$name"; done
+      - task: setup:dependencies
+
+  setup:dependencies:
+    desc: Install what pnpm-lock.yaml lists; part of every worktree's setup, and task pool:land runs it in the worktree it landed on
+    cmds:
+      - pnpm install --frozen-lockfile
+
   setup:once-per-main-or-stack-worktree:
     desc: What the main worktree and each stack worktree need of their own; part of setup and setup:stack-worktree
     cmds:
-      - pnpm install --frozen-lockfile
+      - task: setup:dependencies
       - task -t {{.PRESET_TASKS}} setup
 
   setup:once-per-clone:
