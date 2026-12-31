@@ -1,6 +1,15 @@
 # The worktree pool's settings for this repository:
 # see ~/projects/go/pool-worktrees/README.md.
 
+# The gitignored paths a pool worktree keeps when it is taken again; every other
+# is deleted. setup brings node_modules up to date, and the tools whose caches
+# are in cache check them against the code.
+keep = [".devbox", "node_modules", "cache"]
+
+# The gitignored folders cloned into a new pool worktree, from the worktree it
+# works for.
+clone = ["node_modules"]
+
 # The lockfiles whose change makes a land run setup and dependencies, below.
 # A new pool worktree gets a copy-on-write clone of the main worktree's
 # node_modules first.
